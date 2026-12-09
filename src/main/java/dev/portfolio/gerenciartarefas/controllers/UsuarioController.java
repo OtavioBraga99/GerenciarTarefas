@@ -1,6 +1,7 @@
 package dev.portfolio.gerenciartarefas.controllers;
 
-import dev.portfolio.gerenciartarefas.entitys.UsuarioEntity;
+import dev.portfolio.gerenciartarefas.dtos.UsuarioRequestDTO;
+import dev.portfolio.gerenciartarefas.dtos.UsuarioResponseDTO;
 import dev.portfolio.gerenciartarefas.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -20,26 +21,26 @@ public class UsuarioController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UsuarioEntity salvar(@Valid @RequestBody UsuarioEntity usuario){
-        return service.save(usuario);
+    public UsuarioResponseDTO salvar(@Valid @RequestBody UsuarioRequestDTO dto){
+        return service.save(dto);
     }
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public UsuarioEntity buscarPorId(@PathVariable Long id){
+    public UsuarioResponseDTO buscarPorId(@PathVariable Long id){
         return service.findById(id);
     }
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<UsuarioEntity> buscarTodos(){
+    public List<UsuarioResponseDTO> buscarTodos(){
         return service.findAll();
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public UsuarioEntity atualizar(@PathVariable Long id, @Valid @RequestBody UsuarioEntity usuario){
-        return service.update(id, usuario);
+    public UsuarioResponseDTO atualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequestDTO dto){
+        return service.update(id, dto);
     }
 
     @DeleteMapping("/{id}")

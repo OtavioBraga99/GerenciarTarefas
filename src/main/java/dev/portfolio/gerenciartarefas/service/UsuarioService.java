@@ -1,5 +1,7 @@
 package dev.portfolio.gerenciartarefas.service;
 
+import dev.portfolio.gerenciartarefas.dtos.UsuarioRequestDTO;
+import dev.portfolio.gerenciartarefas.dtos.UsuarioResponseDTO;
 import dev.portfolio.gerenciartarefas.entitys.UsuarioEntity;
 import dev.portfolio.gerenciartarefas.repositorys.UsuarioRepository;
 import org.springframework.stereotype.Service;
@@ -15,35 +17,69 @@ public class UsuarioService {
         this.repository = repository;
     }
 
-    public UsuarioEntity save(UsuarioEntity usuario){
-        return repository.save(usuario);
+    public UsuarioResponseDTO save(UsuarioRequestDTO dto) {
+
+        String email = dto.email().trim().toLowerCase();
+
+        UsuarioEntity usuario = toEntity(dto);
+        usuario.setEmail(email);
+
+        UsuarioEntity usuarioSalvo = repository.save(usuario);
+
+        return toResponse(usuario);
     }
 
-    public UsuarioEntity findById(Long id){
-        return repository.findById(id)
+    public UsuarioResponseDTO findById(Long id) {
+        UsuarioEntity usuario = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuario não encontrado com esse ID: " + id));
+
+        return toResponse(usuario);
     }
 
-    public List<UsuarioEntity> findAll(){
-        return repository.findAll();
+    public List<UsuarioResponseDTO> findAll() {
+        return repository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
-    public UsuarioEntity update(Long id, UsuarioEntity usuario){
+    public UsuarioResponseDTO update(Long id, UsuarioRequestDTO dto) {
         UsuarioEntity usuarioExistente = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuario não encontrado com esse ID: " + id));
 
-        usuarioExistente.setNome(usuario.getNome());
-        usuarioExistente.setEmail(usuario.getEmail());
-        usuarioExistente.setSenha(usuario.getSenha());
+        String email = dto.email().trim().toLowerCase();
 
-        return repository.save(usuarioExistente);
+        usuarioExistente.setNome(dto.nome());
+        usuarioExistente.setEmail(dto.email());
+        usuarioExistente.setSenha(dto.senha());
+
+        UsuarioEntity usuarioAtualizado = repository.save(usuarioExistente);
+
+        return toResponse(usuarioAtualizado);
     }
 
-    public void delete(Long id){
+    public void delete(Long id) {
         if (!repository.existsById(id)) {
             throw new RuntimeException("Usuario não encontrado com esse ID: " + id);
         }
         repository.deleteById(id);
+    }
+
+    public UsuarioEntity toEntity(UsuarioRequestDTO dto) {
+        UsuarioEntity usuario = new UsuarioEntity();
+
+        usuario.setNome(dto.nome());
+        usuario.setEmail(dto.email());
+        usuario.setSenha(dto.senha());
+
+        return usuario;
+    }
+
+    public UsuarioResponseDTO toResponse(UsuarioEntity usuario) {
+        return new UsuarioResponseDTO(
+                usuario.getNome(),
+                usuario.getEmail()
+        );
     }
 
 }
