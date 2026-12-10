@@ -2,13 +2,12 @@ package dev.portfolio.gerenciartarefas.entitys;
 
 import dev.portfolio.gerenciartarefas.enums.PerfilUsuario;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "usuarios")
-public class UsuarioEntity {
+public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "comentarios")
-public class ComentarioEntity {
+public class Comentario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,11 +20,11 @@ public class ComentarioEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "chamado_id", nullable = false)
-    private ChamadoEntity chamado;
+    private Chamado chamado;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "autor_id", nullable = false)
-    private UsuarioEntity autor;
+    private Usuario autor;
 
     @PrePersist
     void prePersist() {
@@ -47,19 +47,19 @@ public class ComentarioEntity {
         return dataCriacao;
     }
 
-    public ChamadoEntity getChamado() {
+    public Chamado getChamado() {
         return chamado;
     }
 
-    public void setChamado(ChamadoEntity chamado) {
+    public void setChamado(Chamado chamado) {
         this.chamado = chamado;
     }
 
-    public UsuarioEntity getAutor() {
+    public Usuario getAutor() {
         return autor;
     }
 
-    public void setAutor(UsuarioEntity autor) {
+    public void setAutor(Usuario autor) {
         this.autor = autor;
     }
 }

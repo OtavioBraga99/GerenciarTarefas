@@ -2,7 +2,7 @@ package dev.portfolio.gerenciartarefas.service;
 
 import dev.portfolio.gerenciartarefas.dtos.UsuarioRequestDTO;
 import dev.portfolio.gerenciartarefas.dtos.UsuarioResponseDTO;
-import dev.portfolio.gerenciartarefas.entitys.UsuarioEntity;
+import dev.portfolio.gerenciartarefas.entitys.Usuario;
 import dev.portfolio.gerenciartarefas.execptions.EmailDuplicadoException;
 import dev.portfolio.gerenciartarefas.execptions.UsuarioNaoEncontradoException;
 import dev.portfolio.gerenciartarefas.repositorys.UsuarioRepository;
@@ -27,16 +27,16 @@ public class UsuarioService {
             throw new EmailDuplicadoException("Este email já esta cadastrado!");
         }
 
-        UsuarioEntity usuario = toEntity(dto);
+        Usuario usuario = toEntity(dto);
         usuario.setEmail(email);
 
-        UsuarioEntity usuarioSalvo = repository.save(usuario);
+        Usuario usuarioSalvo = repository.save(usuario);
 
         return toResponse(usuarioSalvo);
     }
 
     public UsuarioResponseDTO findById(Long id) {
-        UsuarioEntity usuario = repository.findById(id)
+        Usuario usuario = repository.findById(id)
                 .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuario não encontrado com ID: " + id));
 
         return toResponse(usuario);
@@ -50,7 +50,7 @@ public class UsuarioService {
     }
 
     public UsuarioResponseDTO update(Long id, UsuarioRequestDTO dto) {
-        UsuarioEntity usuarioExistente = repository.findById(id)
+        Usuario usuarioExistente = repository.findById(id)
                 .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuario não encontrado com ID: " + id));
 
         String email = dto.email().trim().toLowerCase();
@@ -63,7 +63,7 @@ public class UsuarioService {
         usuarioExistente.setEmail(dto.email());
         usuarioExistente.setSenha(dto.senha());
 
-        UsuarioEntity usuarioAtualizado = repository.save(usuarioExistente);
+        Usuario usuarioAtualizado = repository.save(usuarioExistente);
 
         return toResponse(usuarioAtualizado);
     }
@@ -75,8 +75,8 @@ public class UsuarioService {
         repository.deleteById(id);
     }
 
-    public UsuarioEntity toEntity(UsuarioRequestDTO dto) {
-        UsuarioEntity usuario = new UsuarioEntity();
+    public Usuario toEntity(UsuarioRequestDTO dto) {
+        Usuario usuario = new Usuario();
 
         usuario.setNome(dto.nome());
         usuario.setEmail(dto.email());
@@ -85,7 +85,7 @@ public class UsuarioService {
         return usuario;
     }
 
-    public UsuarioResponseDTO toResponse(UsuarioEntity usuario) {
+    public UsuarioResponseDTO toResponse(Usuario usuario) {
         return new UsuarioResponseDTO(
                 usuario.getNome(),
                 usuario.getEmail()

@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "chamados")
-public class ChamadoEntity {
+public class Chamado {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,15 +35,15 @@ public class ChamadoEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "cliente_id", nullable = false)
-    private UsuarioEntity cliente;
+    private Usuario cliente;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tecnico_id")
-    private UsuarioEntity tecnico;
+    private Usuario tecnico;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "categoria_id", nullable = false)
-    private CategoriaEntity categoria;
+    private Categoria categoria;
 
     @PrePersist
     void prePersist(){
@@ -57,7 +57,7 @@ public class ChamadoEntity {
         dataAtualizacao = LocalDateTime.now();
     }
 
-    public void assumir(UsuarioEntity tecnico){
+    public void assumir(Usuario tecnico){
         this.tecnico = tecnico;
         this.status = StatusChamado.EM_ATENDIMENTO;
     }
@@ -118,27 +118,27 @@ public class ChamadoEntity {
         return dataResolucao;
     }
 
-    public UsuarioEntity getCliente() {
+    public Usuario getCliente() {
         return cliente;
     }
 
-    public void setCliente(UsuarioEntity cliente) {
+    public void setCliente(Usuario cliente) {
         this.cliente = cliente;
     }
 
-    public UsuarioEntity getTecnico() {
+    public Usuario getTecnico() {
         return tecnico;
     }
 
-    public void setTecnico(UsuarioEntity tecnico) {
+    public void setTecnico(Usuario tecnico) {
         this.tecnico = tecnico;
     }
 
-    public CategoriaEntity getCategoria() {
+    public Categoria getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(CategoriaEntity categoria) {
+    public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
     }
 }
