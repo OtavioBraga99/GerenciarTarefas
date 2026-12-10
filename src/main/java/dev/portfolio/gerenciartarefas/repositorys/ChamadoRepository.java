@@ -13,8 +13,14 @@ import java.util.Optional;
 
 @Repository
 public interface ChamadoRepository extends JpaRepository<Chamado, Long> {
+
+    // Busca todos os chamados pertencentes a determinado cliente.
     List<Chamado> findByClienteId(Long clienteId);
+
+    // Busca todos os chamados atribuídos a determinado técnico.
     List<Chamado> findByTecnicoId(Long tecnicoId);
+
+    // Busca chamados que ainda não possuem técnico e estão abertos.
     List<Chamado> findByTecnicoIsNullAndStatus(dev.portfolio.gerenciartarefas.enums.StatusChamado status);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

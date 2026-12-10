@@ -1,7 +1,7 @@
 package dev.portfolio.gerenciartarefas.service;
 
-import dev.portfolio.gerenciartarefas.dtos.UsuarioRequestDTO;
-import dev.portfolio.gerenciartarefas.dtos.UsuarioResponseDTO;
+import dev.portfolio.gerenciartarefas.dtos.usuario.UsuarioRequestDTO;
+import dev.portfolio.gerenciartarefas.dtos.usuario.UsuarioResponseDTO;
 import dev.portfolio.gerenciartarefas.entitys.Usuario;
 import dev.portfolio.gerenciartarefas.execptions.EmailDuplicadoException;
 import dev.portfolio.gerenciartarefas.execptions.UsuarioNaoEncontradoException;

@@ -1,7 +1,7 @@
 package dev.portfolio.gerenciartarefas.controllers;
 
-import dev.portfolio.gerenciartarefas.dtos.UsuarioRequestDTO;
-import dev.portfolio.gerenciartarefas.dtos.UsuarioResponseDTO;
+import dev.portfolio.gerenciartarefas.dtos.usuario.UsuarioRequestDTO;
+import dev.portfolio.gerenciartarefas.dtos.usuario.UsuarioResponseDTO;
 import dev.portfolio.gerenciartarefas.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

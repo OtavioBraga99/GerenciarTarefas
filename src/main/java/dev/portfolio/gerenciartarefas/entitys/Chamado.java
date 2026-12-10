@@ -18,7 +18,7 @@ public class Chamado {
     private String titulo;
 
     @Column(nullable = false, columnDefinition = "TEXT")
-    private String Descricao;
+    private String descricao;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
@@ -83,11 +83,11 @@ public class Chamado {
     }
 
     public String getDescricao() {
-        return Descricao;
+        return descricao;
     }
 
     public void setDescricao(String descricao) {
-        Descricao = descricao;
+        this.descricao = descricao;
     }
 
     public StatusChamado getStatus() {

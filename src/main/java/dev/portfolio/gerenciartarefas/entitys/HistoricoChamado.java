@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "historico_chamados")
-public class HIstoticoChamado {
+public class HistoricoChamado {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
