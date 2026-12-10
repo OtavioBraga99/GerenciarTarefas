@@ -1,7 +1,10 @@
 package dev.portfolio.gerenciartarefas.entitys;
 
+import dev.portfolio.gerenciartarefas.enums.PerfilUsuario;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "usuarios")
@@ -11,24 +14,33 @@ public class UsuarioEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Nome é obrigatório")
+    @Column(nullable = false, length = 150)
     private String nome;
 
-    @NotBlank(message = "Email é obrigatorio")
-    @Column(unique = true)
+    @Column(nullable = false, unique = true, length = 150)
     private String email;
 
-    @NotBlank(message = "Senha obrigatoria")
+    @Column(nullable = false)
     private String senha;
 
-    public UsuarioEntity() {
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private PerfilUsuario perfil;
+
+    @Column(nullable = false)
+    private Boolean ativo = true;
+
+    @Column(nullable = false)
+    private LocalDateTime dataCadastro;
+
+    @PrePersist
+    void prePersist(){
+        if (dataCadastro == null) dataCadastro = LocalDateTime.now();
+        if (ativo == null) ativo = true;
     }
 
-    public UsuarioEntity(Long id, String nome, String email, String senha) {
-        this.id = id;
-        this.nome = nome;
-        this.email = email;
-        this.senha = senha;
+    public void desativar() {
+        this.ativo = false;
     }
 
     public Long getId() {
@@ -57,5 +69,25 @@ public class UsuarioEntity {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public PerfilUsuario getPerfil() {
+        return perfil;
+    }
+
+    public void setPerfil(PerfilUsuario perfil) {
+        this.perfil = perfil;
+    }
+
+    public Boolean getAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(Boolean ativo) {
+        this.ativo = ativo;
+    }
+
+    public LocalDateTime getDataCadastro() {
+        return dataCadastro;
     }
 }
