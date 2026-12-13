@@ -5,6 +5,8 @@ import dev.portfolio.gerenciartarefas.dtos.usuario.UsuarioResponseDTO;
 import dev.portfolio.gerenciartarefas.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,7 +30,7 @@ public class UsuarioController {
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public UsuarioResponseDTO buscarPorId(@PathVariable Long id){
-        return service.findById(id);
+        return service.buscar(id);
     }
 
     @GetMapping
@@ -39,13 +41,13 @@ public class UsuarioController {
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public UsuarioResponseDTO atualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequestDTO dto){
-        return service.update(id, dto);
+    public UsuarioResponseDTO atualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequestDTO dto, Authentication auth){
+        return service.update(id, dto, auth.getName());
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deletar(@PathVariable Long id){
-        service.delete(id);
+    public ResponseEntity<Void> deletar(@PathVariable Long id, Authentication auth){
+        service.delete(id, auth.getName());
+        return ResponseEntity.noContent().build();
     }
 }

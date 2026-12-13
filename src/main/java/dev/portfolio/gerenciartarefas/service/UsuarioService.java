@@ -3,9 +3,14 @@ package dev.portfolio.gerenciartarefas.service;
 import dev.portfolio.gerenciartarefas.dtos.usuario.UsuarioRequestDTO;
 import dev.portfolio.gerenciartarefas.dtos.usuario.UsuarioResponseDTO;
 import dev.portfolio.gerenciartarefas.entitys.Usuario;
-import dev.portfolio.gerenciartarefas.execptions.EmailDuplicadoException;
+import dev.portfolio.gerenciartarefas.enums.PerfilUsuario;
+import dev.portfolio.gerenciartarefas.execptions.AcessoNegadoException;
+import dev.portfolio.gerenciartarefas.execptions.EmailJaCadastradoException;
 import dev.portfolio.gerenciartarefas.execptions.UsuarioNaoEncontradoException;
+import dev.portfolio.gerenciartarefas.mapper.UsuarioMapper;
 import dev.portfolio.gerenciartarefas.repositorys.UsuarioRepository;
+import jakarta.transaction.Transactional;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,82 +19,77 @@ import java.util.List;
 public class UsuarioService {
 
     private final UsuarioRepository repository;
+    private final PasswordEncoder encoder;
 
-    public UsuarioService(UsuarioRepository repository) {
+    public UsuarioService(UsuarioRepository repository, PasswordEncoder enconder) {
         this.repository = repository;
+        this.encoder = encoder;
     }
 
+    @Transactional
     public UsuarioResponseDTO save(UsuarioRequestDTO dto) {
 
         String email = dto.email().trim().toLowerCase();
 
         if (repository.existsByEmail(email)) {
-            throw new EmailDuplicadoException("Este email já esta cadastrado!");
+            throw new EmailJaCadastradoException("Este email já esta cadastrado!");
         }
 
-        Usuario usuario = toEntity(dto);
-        usuario.setEmail(email);
-
-        Usuario usuarioSalvo = repository.save(usuario);
-
-        return toResponse(usuarioSalvo);
-    }
-
-    public UsuarioResponseDTO findById(Long id) {
-        Usuario usuario = repository.findById(id)
-                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuario não encontrado com ID: " + id));
-
-        return toResponse(usuario);
-    }
-
-    public List<UsuarioResponseDTO> findAll() {
-        return repository.findAll()
-                .stream()
-                .map(this::toResponse)
-                .toList();
-    }
-
-    public UsuarioResponseDTO update(Long id, UsuarioRequestDTO dto) {
-        Usuario usuarioExistente = repository.findById(id)
-                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuario não encontrado com ID: " + id));
-
-        String email = dto.email().trim().toLowerCase();
-
-        if (repository.existsByEmailAndIdNot(email, id)){
-            throw new EmailDuplicadoException("Este email já esta cadastrado!");
-        }
-
-        usuarioExistente.setNome(dto.nome());
-        usuarioExistente.setEmail(dto.email());
-        usuarioExistente.setSenha(dto.senha());
-
-        Usuario usuarioAtualizado = repository.save(usuarioExistente);
-
-        return toResponse(usuarioAtualizado);
-    }
-
-    public void delete(Long id) {
-        if (!repository.existsById(id)) {
-            throw new UsuarioNaoEncontradoException("Usuario não encontrado com ID: " + id);
-        }
-        repository.deleteById(id);
-    }
-
-    public Usuario toEntity(UsuarioRequestDTO dto) {
         Usuario usuario = new Usuario();
 
         usuario.setNome(dto.nome());
         usuario.setEmail(dto.email());
-        usuario.setSenha(dto.senha());
 
-        return usuario;
+        usuario.setSenha(encoder.encode(dto.senha()));
+        usuario.setPerfil(PerfilUsuario.CLIENTE);
+        usuario.setAtivo(true);
+
+        return UsuarioMapper.toDTO(repository.save(usuario));
     }
 
-    public UsuarioResponseDTO toResponse(Usuario usuario) {
-        return new UsuarioResponseDTO(
-                usuario.getNome(),
-                usuario.getEmail()
-        );
+    @Transactional
+    public Usuario buscarEntidade(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new UsuarioNaoEncontradoException("Usuario não encontrado com ID: " + id));
+    }
+
+    @Transactional
+    public UsuarioResponseDTO buscar(Long id) {
+        return UsuarioMapper.toDTO(buscarEntidade(id));
+    }
+
+    @Transactional
+    public List<UsuarioResponseDTO> findAll() {
+        return repository.findAll()
+                .stream()
+                .map(UsuarioMapper::toDTO)
+                .toList();
+    }
+
+    public UsuarioResponseDTO update(Long id, UsuarioRequestDTO dto, String emailLogado) {
+        Usuario usuario = buscarEntidade(id);
+
+        if (!usuario.getEmail().equals(emailLogado) && !emailLogado.equals("admin@tarefas.local"))
+            throw new AcessoNegadoException();
+
+        repository.findByEmail(dto.email()).filter(outro -> !outro.getId().equals(id)).ifPresent(x -> {
+            throw new EmailJaCadastradoException();
+        });
+
+        usuario.setNome(dto.nome());
+        usuario.setEmail(dto.email().toLowerCase());
+        return UsuarioMapper.toDTO(usuario);
+
+    }
+
+    @Transactional
+    public void delete(Long id, String emailLogado){
+        Usuario usuario = buscarEntidade(id);
+
+        if (!usuario.getEmail().equals(emailLogado))
+            throw new AcessoNegadoException();
+
+        usuario.desativar();
     }
 
 }

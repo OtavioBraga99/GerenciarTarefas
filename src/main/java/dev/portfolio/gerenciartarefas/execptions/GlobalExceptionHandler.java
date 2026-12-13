@@ -11,9 +11,9 @@ import java.time.LocalDateTime;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(EmailDuplicadoException.class)
+    @ExceptionHandler(EmailJaCadastradoException.class)
     public ResponseEntity<ErroResponse> emailDuplicado(
-            EmailDuplicadoException ex) {
+            EmailJaCadastradoException ex) {
         ErroResponse erro = new ErroResponse(
                 409,
                 ex.getMessage(),

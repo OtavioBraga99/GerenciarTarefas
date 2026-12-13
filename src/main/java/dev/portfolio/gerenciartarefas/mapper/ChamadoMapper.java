@@ -8,7 +8,7 @@ public class ChamadoMapper {
     private ChamadoMapper() {
     }
 
-    public static ChamadoResponseDTO toDto(Chamado chamado) {
+    public static ChamadoResponseDTO toDTO(Chamado chamado) {
         return new ChamadoResponseDTO(
                 chamado.getId(),
                 chamado.getTitulo(),

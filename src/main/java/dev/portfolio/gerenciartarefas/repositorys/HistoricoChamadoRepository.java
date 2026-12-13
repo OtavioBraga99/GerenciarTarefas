@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface HistoricoChamadoRepository extends JpaRepository<HistoricoChamadoRepository, Long> {
+public interface HistoricoChamadoRepository extends JpaRepository<HistoricoChamado, Long> {
     List<HistoricoChamado> findByChamadoIdOrderByDataAltercaoAsc(Long chamadoId);
 }
