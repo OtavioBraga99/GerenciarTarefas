@@ -30,7 +30,7 @@ public class HistoricoChamado {
     private Chamado chamado;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @Column(name = "responsavel_id", nullable = false)
+    @JoinColumn(name = "responsavel_id", nullable = false)
     private Usuario responsavel;
 
     @PrePersist

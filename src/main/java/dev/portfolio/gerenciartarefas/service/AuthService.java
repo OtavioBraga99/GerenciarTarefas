@@ -13,7 +13,6 @@ public class AuthService {
     private final AuthenticationManager manager;
     private final JwtService jwt;
 
-
     public AuthService(AuthenticationManager manager, JwtService jwt) {
         this.manager = manager;
         this.jwt = jwt;
