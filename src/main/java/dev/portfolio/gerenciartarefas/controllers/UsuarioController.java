@@ -3,6 +3,7 @@ package dev.portfolio.gerenciartarefas.controllers;
 import dev.portfolio.gerenciartarefas.dtos.usuario.UsuarioRequestDTO;
 import dev.portfolio.gerenciartarefas.dtos.usuario.UsuarioResponseDTO;
 import dev.portfolio.gerenciartarefas.service.UsuarioService;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,6 +46,7 @@ public class UsuarioController {
         return service.update(id, dto, auth.getName());
     }
 
+    @Transactional
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id, Authentication auth){
         service.delete(id, auth.getName());

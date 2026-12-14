@@ -2,6 +2,7 @@ package dev.portfolio.gerenciartarefas.service;
 
 import dev.portfolio.gerenciartarefas.dtos.auth.LoginRequestDTO;
 import dev.portfolio.gerenciartarefas.dtos.auth.LoginResponseDTO;
+import dev.portfolio.gerenciartarefas.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;

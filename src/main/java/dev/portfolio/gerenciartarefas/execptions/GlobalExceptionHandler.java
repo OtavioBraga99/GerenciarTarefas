@@ -1,5 +1,6 @@
 package dev.portfolio.gerenciartarefas.execptions;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -11,31 +12,41 @@ import java.time.LocalDateTime;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(EmailJaCadastradoException.class)
-    public ResponseEntity<ErroResponse> emailDuplicado(
-            EmailJaCadastradoException ex) {
+
+    @ExceptionHandler({EmailJaCadastradoException.class, RegraNegocioException.class})
+    public ResponseEntity<ErroResponse> conflict(
+            RuntimeException ex) {
         ErroResponse erro = new ErroResponse(
-                409,
+                HttpStatus.CONFLICT.value(),
                 ex.getMessage(),
                 LocalDateTime.now()
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
     }
 
-    @ExceptionHandler(UsuarioNaoEncontradoException.class)
-    public ResponseEntity<ErroResponse> usuarioNaoEncontrado(
-            UsuarioNaoEncontradoException ex) {
+    @ExceptionHandler({UsuarioNaoEncontradoException.class, RecursoNaoEncontradoException.class})
+    public ResponseEntity<ErroResponse> notFound(
+            RuntimeException ex) {
         ErroResponse erro = new ErroResponse(
-                404,
+                HttpStatus.NOT_FOUND.value(),
                 ex.getMessage(),
                 LocalDateTime.now()
         );
-
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
     }
 
+    @ExceptionHandler(AcessoNegadoException.class)
+    ResponseEntity<ErroResponse> forbidden(RuntimeException ex) {
+        ErroResponse erro = new ErroResponse(
+                HttpStatus.FORBIDDEN.value(),
+                ex.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(erro);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErroResponse> tratarValidacoes(
+    public ResponseEntity<ErroResponse> validation(
             MethodArgumentNotValidException ex) {
         String message = ex.getBindingResult()
                 .getFieldErrors()
@@ -45,11 +56,10 @@ public class GlobalExceptionHandler {
                 .orElse("Dados Invalidos");
 
         ErroResponse erro = new ErroResponse(
-                400,
+                HttpStatus.BAD_REQUEST.value(),
                 message,
                 LocalDateTime.now()
         );
-
         return ResponseEntity.badRequest().body(erro);
     }
 }

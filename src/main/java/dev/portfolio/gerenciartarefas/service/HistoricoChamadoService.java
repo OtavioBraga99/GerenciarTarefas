@@ -19,7 +19,12 @@ public class HistoricoChamadoService {
         this.repository = repository;
     }
 
-    public void registrar(Chamado chamado, Usuario responsavel, dev.portfolio.gerenciartarefas.enums.StatusChamado anterior, String descricao) {
+    public void registrar(
+            Chamado chamado,
+            Usuario responsavel,
+            dev.portfolio.gerenciartarefas.enums.StatusChamado anterior,
+            String descricao)
+    {
         HistoricoChamado historico = new HistoricoChamado();
         historico.setChamado(chamado);
         historico.setResponsavel(responsavel);

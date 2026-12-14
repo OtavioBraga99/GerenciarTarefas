@@ -8,6 +8,6 @@ public record LoginRequestDTO(
         String email,
 
         @NotBlank
-        String senhna
+        String senha
 ) {
 }

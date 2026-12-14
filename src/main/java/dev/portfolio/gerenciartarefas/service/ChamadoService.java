@@ -148,7 +148,7 @@ public class ChamadoService {
         chamado.reabrir();
 
         historicos.registrar(chamado, chamado.getCliente(), anterior,
-                "Cliente rejeitou a resolução", justificativa); //falta a justificativa
+                "Cliente rejeitou a resolução" + justificativa); //falta a justificativa
 
         return ChamadoMapper.toDTO(chamado);
     }

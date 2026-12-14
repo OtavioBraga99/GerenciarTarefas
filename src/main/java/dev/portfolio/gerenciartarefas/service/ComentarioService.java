@@ -56,7 +56,7 @@ public class ComentarioService {
     }
 
     @Transactional
-    public List<ComentarioResponseDTO> Listar(Long id) {
+    public List<ComentarioResponseDTO> listar(Long id) {
         return repository.findByChamadoIdOrderByDataCriacaoAsc(id)
                 .stream()
                 .map(ComentarioMapper::toDTO)
